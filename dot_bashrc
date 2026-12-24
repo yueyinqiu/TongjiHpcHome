@@ -47,3 +47,5 @@ export HTTP_PROXY="$all_proxy"
 export HTTPS_PROXY="$all_proxy"
 export ALL_PROXY="$all_proxy"
 export NO_PROXY="$no_proxy"
+
+export NIX_SSL_CERT_FILE=/etc/pki/tls/certs/ca-bundle.crt
