@@ -1,0 +1,1 @@
+nix shell github:NixOS/nixpkgs/nixos-26.11#pi-coding-agent -- pi "$@"

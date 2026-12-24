@@ -1,0 +1,49 @@
+# ~/.bashrc
+
+if [ -f /etc/bashrc ]; then
+    . /etc/bashrc
+fi
+
+if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]
+then
+    PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+fi
+export PATH
+
+# ===== Hpc Registrar =====
+# 隔离空间通过修改环境变量实现，但部分程序不尊重 HOME 变量。
+# 此处对已知不兼容、且容易通过环境变量修复的程序做兜底配置。
+# 注意：此文件在空间首次创建时生成，之后不会再更新；若后续遇到其他不兼容的程序，需手动添加。
+# 更多信息请参考 https://github.com/slp-tongji/TongjiHpcRegistrar-Documentation
+
+# tmux
+export TMUX_TMPDIR="$XDG_RUNTIME_DIR"/tmux-sa9498023bdef3504
+/usr/bin/mkdir -p "$TMUX_TMPDIR"
+
+# screen
+export SCREENDIR="$XDG_RUNTIME_DIR"/screen-sa9498023bdef3504
+
+# git
+export GIT_SSH_COMMAND="/usr/bin/ssh -F $HOME/.ssh/config"
+# ===== Hpc Registrar =====
+
+# User specific aliases and functions
+
+if [[ $- == *i* ]]; then
+    echo "欢迎！如果看到了这条消息，说明已成功配置隔离空间！（可以在 ~/.bashrc 中移除这条提示）"
+    echo "注意：隔离空间通过修改环境变量实现，部分程序可能不完全兼容，已知不兼容的有："
+    echo "  - ssh：默认读取 passwd 而不尊重 HOME 变量；直接使用 ssh 时需手动指定配置，但 git 已通过 GIT_SSH_COMMAND 配好"
+    echo "  - slurm：若配置了清除环境变量等行为，可能读取 passwd 获取 HOME；一般情况下没有问题"
+    echo "  - cron：服务运行在系统级别，无法简单隔离；尽量使用绝对路径"
+    echo "  - systemd：服务由系统 systemd 拉起，无法简单隔离；配置需在原本家目录下进行，尽量使用绝对路径"
+    echo "更多信息请参考 https://github.com/slp-tongji/TongjiHpcRegistrar-Documentation"
+fi
+
+export all_proxy="http://127.0.0.1:29260"
+export no_proxy="localhost,127.0.0.1"
+export http_proxy="$all_proxy"
+export https_proxy="$all_proxy"
+export HTTP_PROXY="$all_proxy"
+export HTTPS_PROXY="$all_proxy"
+export ALL_PROXY="$all_proxy"
+export NO_PROXY="$no_proxy"
