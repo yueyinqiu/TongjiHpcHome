@@ -1,0 +1,9 @@
+[alias]
+        ac = "!git add -A && git commit"
+
+[pull]
+        rebase = true
+
+[user]
+        email = "me@yueyinqiu.top"
+        name = "yueyinqiu"
