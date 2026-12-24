@@ -1,1 +1,1 @@
-chezmoi apply --source
+chezmoi apply --source .
