@@ -1,6 +1,11 @@
 # 自动发现 roles/ 下所有 role 并依次应用（按名称字母序）。
 # 新增 app 只需新建 roles/<name>/ 目录，无需改本文件。
 #
+# hosts: local 按主机名匹配 inventory 里的主机 local（不使用组）。
+# 注意：别写成 hosts: localhost！inventory 里没有这个名字时，Ansible 会
+# 静默启用内置的“隐式 localhost”兑底——能跑，但用的不是你清单里的主机，
+# 其上的变量全部失效，属于隐蔽的错误。
+#
 # 顺序规则：
 # - 默认调度顺序 = 目录名字母序
 # - 依赖用 roles/<name>/meta/main.yml 声明（格式：dependencies:\n  - role: xxx），
@@ -10,13 +15,13 @@
 - name: TongjiHpcHome
   hosts: local
   tasks:
-    - name: 发现所有 role
+    - name: Discover roles
       ansible.builtin.find:
         paths: "{{ playbook_dir }}/roles"
         file_type: directory
       register: role_dirs
 
-    - name: 应用每个 role
+    - name: Apply roles
       ansible.builtin.include_role:
         name: "{{ item.path | basename }}"
       loop: "{{ role_dirs.files | sort(attribute='path') }}"

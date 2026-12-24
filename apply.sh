@@ -4,4 +4,4 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 exec nix shell github:NixOS/nixpkgs/nixos-26.11#ansible \
-  -c ansible-playbook -i inventory.ini local.yml "$@"
+  -c ansible-playbook -i inventory.ini playbook.yml "$@"
