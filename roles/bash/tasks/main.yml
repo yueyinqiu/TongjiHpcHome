@@ -1,0 +1,5 @@
+- name: Deploy ~/.bashrc
+  ansible.builtin.copy:
+    src: bashrc
+    dest: "{{ ansible_facts.env.HOME }}/.bashrc"
+    mode: "0644"

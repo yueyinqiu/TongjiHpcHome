@@ -1,0 +1,11 @@
+- name: Ensure ~/.config/git exists
+  ansible.builtin.file:
+    path: "{{ ansible_facts.env.HOME }}/.config/git"
+    state: directory
+    mode: "0755"
+
+- name: Deploy ~/.config/git/config
+  ansible.builtin.copy:
+    src: gitconfig
+    dest: "{{ ansible_facts.env.HOME }}/.config/git/config"
+    mode: "0644"

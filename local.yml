@@ -1,0 +1,24 @@
+# 自动发现 roles/ 下所有 role 并依次应用（按名称字母序）。
+# 新增 app 只需新建 roles/<name>/ 目录，无需改本文件。
+#
+# 顺序规则：
+# - 默认调度顺序 = 目录名字母序
+# - 依赖用 roles/<name>/meta/main.yml 声明（格式：dependencies:\n  - role: xxx），
+#   被依赖的 role 一定先跑，覆盖字母序；同一 play 内去重（只跑一次）。
+# - 注意：meta/dependencies.yml（纯列表格式）会被静默忽略，必须用 meta/main.yml！
+# - 仅作为依赖出现的 role，轮到自己字母序时还会再跑一次（幂等则无影响）。
+- name: TongjiHpcHome
+  hosts: local
+  tasks:
+    - name: 发现所有 role
+      ansible.builtin.find:
+        paths: "{{ playbook_dir }}/roles"
+        file_type: directory
+      register: role_dirs
+
+    - name: 应用每个 role
+      ansible.builtin.include_role:
+        name: "{{ item.path | basename }}"
+      loop: "{{ role_dirs.files | sort(attribute='path') }}"
+      loop_control:
+        label: "{{ item.path | basename }}"
