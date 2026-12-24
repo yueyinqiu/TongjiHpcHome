@@ -1,0 +1,1 @@
+nix run github:NixOS/nixpkgs/nixos-26.11#chezmoi -- "$@"
