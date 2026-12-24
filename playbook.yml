@@ -1,17 +1,3 @@
-# 自动发现 roles/ 下所有 role 并依次应用（按名称字母序）。
-# 新增 app 只需新建 roles/<name>/ 目录，无需改本文件。
-#
-# hosts: local 按主机名匹配 inventory 里的主机 local（不使用组）。
-# 注意：别写成 hosts: localhost！inventory 里没有这个名字时，Ansible 会
-# 静默启用内置的“隐式 localhost”兑底——能跑，但用的不是你清单里的主机，
-# 其上的变量全部失效，属于隐蔽的错误。
-#
-# 顺序规则：
-# - 默认调度顺序 = 目录名字母序
-# - 依赖用 roles/<name>/meta/main.yml 声明（格式：dependencies:\n  - role: xxx），
-#   被依赖的 role 一定先跑，覆盖字母序；同一 play 内去重（只跑一次）。
-# - 注意：meta/dependencies.yml（纯列表格式）会被静默忽略，必须用 meta/main.yml！
-# - 仅作为依赖出现的 role，轮到自己字母序时还会再跑一次（幂等则无影响）。
 - name: TongjiHpcHome
   hosts: local
   tasks:
