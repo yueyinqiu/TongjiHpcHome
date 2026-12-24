@@ -1,0 +1,11 @@
+- name: Ensure ~/.local/bin exists
+  ansible.builtin.file:
+    path: "{{ ansible_facts.env.HOME }}/.local/bin"
+    state: directory
+    mode: "0755"
+
+- name: Deploy ansible-playbook wrapper
+  ansible.builtin.copy:
+    src: ansible-playbook
+    dest: "{{ ansible_facts.env.HOME }}/.local/bin/ansible-playbook"
+    mode: "0755"
