@@ -1,0 +1,13 @@
+{
+  "defaultModel": "Qwen4-35B-A3B",
+  "defaultProvider": "tongji",
+  "defaultThinkingLevel": "low",
+  "packages": [
+    "npm:@xzzpig/pi-sandbox"
+  ],
+  "retry": {
+    "baseDelayMs": 1000,
+    "maxAgentDelayMs": 1000,
+    "maxRetries": 30
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "filesystem": {
+    "allowDevices": [
+      "/dev/kvm"
+    ],
+    "allowRead": [],
+    "allowWrite": [
+      "/"
+    ],
+    "denyRead": [],
+    "denyWrite": [
+      "~/.pi/agent"
+    ]
+  },
+  "network": {
+    "allowAllUnixSockets": true,
+    "disabled": true
+  }
+}
