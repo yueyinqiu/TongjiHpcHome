@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 exec nix shell \
-  github:NixOS/nixpkgs/nixos-26.11#pi-coding-agent \
-  github:NixOS/nixpkgs/nixos-26.11#ripgrep \
-  github:NixOS/nixpkgs/nixos-26.11#nodejs_latest \
-  github:NixOS/nixpkgs/nixos-26.11#socat \
+  nixpkgs#pi-coding-agent \
+  nixpkgs#ripgrep \
+  nixpkgs#nodejs_latest \
+  nixpkgs#socat \
   -c bash -c '[ -e /nix/var ] || ln -s "$HOME/.local/share/nix/root/nix/var" /nix/var; exec pi "$@"' _ "$@"

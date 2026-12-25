@@ -9,3 +9,9 @@
     src: nix.conf.j2
     dest: "{{ ansible_facts.env.HOME }}/.config/nix/nix.conf"
     mode: "0644"
+
+- name: Deploy ~/.config/nix/registry.json
+  ansible.builtin.copy:
+    src: registry.json
+    dest: "{{ ansible_facts.env.HOME }}/.config/nix/registry.json"
+    mode: "0644"

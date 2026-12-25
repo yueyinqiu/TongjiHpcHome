@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-exec nix shell github:NixOS/nixpkgs/nixos-26.11#nixfmt -c nixfmt "$@"
+exec nix shell nixpkgs#nixfmt -c nixfmt "$@"
