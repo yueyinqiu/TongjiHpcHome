@@ -16,12 +16,6 @@
     dest: "{{ ansible_facts.env.HOME }}/.pi/agent/models.json"
     mode: "0644"
 
-- name: Deploy pi sandbox.json
-  ansible.builtin.copy:
-    src: sandbox.json
-    dest: "{{ ansible_facts.env.HOME }}/.pi/agent/sandbox.json"
-    mode: "0644"
-
 - name: Ensure ~/.local/bin exists
   ansible.builtin.file:
     path: "{{ ansible_facts.env.HOME }}/.local/bin"

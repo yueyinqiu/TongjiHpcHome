@@ -3,7 +3,6 @@
   "defaultProvider": "tongji",
   "defaultThinkingLevel": "low",
   "packages": [
-    "npm:@xzzpig/pi-sandbox"
   ],
   "retry": {
     "baseDelayMs": 1000,
