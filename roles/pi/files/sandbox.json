@@ -1,17 +1,17 @@
 {
   "enabled": true,
   "filesystem": {
-    "allowDevices": [
-      "/dev/kvm"
-    ],
-    "allowRead": [],
-    "allowWrite": [
-      "/"
+    "allowRead": [
+      "/nix",
+      "/etc",
+      "/usr"
     ],
     "denyRead": [],
-    "denyWrite": [
-      "~/.pi/agent"
-    ]
+    "allowWrite": [
+      ".",
+      "/tmp"
+    ],
+    "denyWrite": []
   },
   "network": {
     "allowAllUnixSockets": true,
