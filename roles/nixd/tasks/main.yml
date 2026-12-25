@@ -1,0 +1,11 @@
+- name: Ensure ~/.local/bin exists
+  ansible.builtin.file:
+    path: "{{ ansible_facts.env.HOME }}/.local/bin"
+    state: directory
+    mode: "0755"
+
+- name: Deploy nixd wrapper
+  ansible.builtin.copy:
+    src: nixd
+    dest: "{{ ansible_facts.env.HOME }}/.local/bin/nixd"
+    mode: "0755"

@@ -1,0 +1,11 @@
+- name: Ensure ~/.vscode-server/data/Machine exists
+  ansible.builtin.file:
+    path: "{{ ansible_facts.env.HOME }}/.vscode-server/data/Machine"
+    state: directory
+    mode: "0755"
+
+- name: Deploy vscode-server Machine settings.json
+  ansible.builtin.copy:
+    src: settings.json
+    dest: "{{ ansible_facts.env.HOME }}/.vscode-server/data/Machine/settings.json"
+    mode: "0644"
