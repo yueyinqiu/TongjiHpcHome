@@ -22,12 +22,6 @@
     dest: "{{ ansible_facts.env.HOME }}/.pi/agent/sandbox.json"
     mode: "0644"
 
-- name: Deploy pi AGENTS.md
-  ansible.builtin.copy:
-    src: AGENTS.md
-    dest: "{{ ansible_facts.env.HOME }}/.pi/agent/AGENTS.md"
-    mode: "0644"
-
 - name: Ensure ~/.local/bin exists
   ansible.builtin.file:
     path: "{{ ansible_facts.env.HOME }}/.local/bin"

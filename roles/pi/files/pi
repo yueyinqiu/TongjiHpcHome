@@ -3,6 +3,5 @@ exec nix shell \
   github:NixOS/nixpkgs/nixos-26.11#pi-coding-agent \
   github:NixOS/nixpkgs/nixos-26.11#ripgrep \
   github:NixOS/nixpkgs/nixos-26.11#nodejs_latest \
-  github:NixOS/nixpkgs/nixos-26.11#bubblewrap \
   github:NixOS/nixpkgs/nixos-26.11#socat \
   -c pi "$@"
